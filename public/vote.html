@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Votar | ElecTech SENA</title>
+  <link rel="stylesheet" href="assets/css/vote-modern.css">
+</head>
+<body>
+  <!-- Sidebar + Backdrop -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🗳️</div>
+      <div class="brand-text">
+        <strong>ElecTech</strong> SENA<br><span>Votación</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="results.html">Resultados</a>
+      <a href="login.html" id="loginNav">Login</a>
+      <a href="#" id="logoutNav" style="display:none">Cerrar sesión</a>
+    </nav>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <header class="topbar">
+    <h1>Votación</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="results.html">Resultados</a>
+      <a href="login.html" id="loginNav">Login</a>
+      <a href="#" id="logoutNav" style="display:none">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Identificación del votante</h2>
+      <div class="row">
+        <div>
+          <label>Documento</label>
+          <input id="doc" class="input" autocomplete="off">
+        </div>
+        <div style="align-self:end">
+          <button class="btn" id="loadEv">Continuar</button>
+        </div>
+      </div>
+      <p class="small">Tu IP y ubicación se registrarán automáticamente.</p>
+    </section>
+
+    <section class="card" id="voteBox" style="display:none">
+      <h2>Selecciona tu candidato</h2>
+      <div class="row">
+        <div>
+          <label>Evento</label>
+          <select id="event" class="input"></select>
+        </div>
+        <div style="align-self:end">
+          <button class="btn primary" id="sendVote">Enviar voto</button>
+        </div>
+      </div>
+      <div id="candidates" class="grid cols-2" style="margin-top:10px"></div>
+      <div id="msg" class="small"></div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 elecTech SENA</footer>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/vote.js"></script>
+  <script>
+    (function(){
+      const token = localStorage.getItem('token');
+      const loginLink = document.getElementById('loginNav');
+      const logoutLink = document.getElementById('logoutNav');
+      if(token){
+        loginLink.style.display = 'none';
+        logoutLink.style.display = '';
+        logoutLink.addEventListener('click', function(e){
+          e.preventDefault();
+          localStorage.removeItem('token');
+          location.href = 'login.html';
+        });
+      } else {
+        loginLink.style.display = '';
+        logoutLink.style.display = 'none';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración | ElecTech SENA</title>
+  <link rel="stylesheet" href="assets/css/admin-modern.css">
+</head>
+<body>
+  <!-- Sidebar + Backdrop -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🗳️</div>
+      <div class="brand-text">
+        <strong>ElecTech</strong> SENA<br><span>Administración</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="vote.html">Votar</a>
+    <!-- <a href="results.html">Resultados</a> -->
+      <a href="login.html" id="loginNav">Login</a>
+      <a href="#" id="logoutNav" style="display:none">Cerrar sesión</a>
+    </nav>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button id="menuToggle" class="menu-toggle" aria-expanded="false">☰</button>
+    <h1>ElecTech SENA</h1>
+    <nav>
+      <!-- <a href="index.html">Inicio</a> -->
+      <a href="vote.html" class="scroll-link" data-target="#voteSection">Votar</a>
+      <a href="results.html" class="scroll-link" data-target="#resultsSection">Resultados</a>
+      <a href="#" class="scroll-link" data-target="#eventsSection">Eventos</a>
+      <a href="#" class="scroll-link" data-target="#candidatesSection">Candidatos</a>
+      <a href="#" class="scroll-link" data-target="#votersSection">Votantes</a>
+      <a href="#" class="scroll-link" data-target="#sitesSection">Sitios</a>
+      <a href="#" id="logoutLink" style="display:none">Salir</a>
+    </nav>
+    
+    <!-- Dropdown de secciones -->
+    <div class="section-dropdown">
+      <button class="dropdown-toggle" id="sectionDropdownToggle">
+        <span class="dropdown-text">Mostrar Secciones</span>
+        <span class="dropdown-icon">▼</span>
+      </button>
+      <div class="dropdown-menu" id="sectionDropdownMenu">
+        <div class="dropdown-header">
+          <span>Seleccionar Secciones</span>
+          <div class="dropdown-actions">
+            <button class="btn-mini" id="selectAllSections">Todo</button>
+            <button class="btn-mini" id="clearAllSections">Nada</button>
+          </div>
+        </div>
+        <div class="dropdown-options">
+          <label class="dropdown-option">
+            <input type="checkbox" id="toggleEvents" checked>
+            <span class="option-icon">📅</span>
+            <span class="option-text">Eventos</span>
+          </label>
+          <label class="dropdown-option">
+            <input type="checkbox" id="toggleCandidates" checked>
+            <span class="option-icon">👥</span>
+            <span class="option-text">Candidatos</span>
+          </label>
+          <label class="dropdown-option">
+            <input type="checkbox" id="toggleVoters" checked>
+            <span class="option-icon">🗳️</span>
+            <span class="option-text">Votantes</span>
+          </label>
+          <label class="dropdown-option">
+            <input type="checkbox" id="toggleSites" checked>
+            <span class="option-icon">📍</span>
+            <span class="option-text">Sitios</span>
+          </label>
+          <label class="dropdown-option">
+            <input type="checkbox" id="toggleResults" checked>
+            <span class="option-icon">📊</span>
+            <span class="option-text">Resultados</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Panel principal -->
+  <main class="main">
+    <div class="container">
+      <div class="hero">
+        <h2>Panel de Administración</h2>
+        <p>Gestiona eventos, candidatos, votantes y sitios de votación</p>
+      </div>
+
+      <!-- Filtro por evento -->
+      <section class="card" id="eventFilterSection">
+        <div class="card-head">
+          <h2>🔍 Filtrar por Evento</h2>
+          <button class="btn ghost scroll-top" data-target="body">↑</button>
+        </div>
+        <div class="row">
+          <div>
+            <label>Seleccionar Evento</label>
+            <select id="globalEventFilter" class="input">
+              <option value="">Todos los eventos</option>
+            </select>
+          </div>
+          <div style="align-self:end">
+            <button class="btn secondary" id="clearFilter">Ocultar Datos</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de datos del evento seleccionado -->
+      <section class="card" id="eventDataSection" style="display:none;">
+        <div class="card-head">
+          <h2 id="eventDataTitle">📊 Datos del Evento</h2>
+          <button class="btn ghost scroll-top" data-target="body">↑</button>
+        </div>
+        
+        <!-- Candidatos del evento -->
+        <div class="event-data-section">
+          <h3>👥 Candidatos</h3>
+          <div id="eventCandidates" class="candidates-grid"></div>
+        </div>
+        
+        <!-- Votantes que ya votaron -->
+        <div class="event-data-section">
+          <h3>✅ Votantes que ya votaron</h3>
+          <div id="eventVoters" class="voters-grid"></div>
+        </div>
+        
+        <!-- Votantes que no han votado -->
+        <div class="event-data-section">
+          <h3>⏳ Votantes que no han votado</h3>
+          <div id="eventNonVoters" class="voters-grid"></div>
+        </div>
+        
+        <!-- Gráfica de participación -->
+        <div class="event-data-section">
+          <h3>📊 Participación</h3>
+          <div id="participationChart" class="participation-chart">
+            <!-- Barra de participación unificada -->
+            <div class="participation-summary">
+              <div class="participation-stats">
+                <div class="stat-item voted">
+                  <span class="stat-number" id="votedCount">0</span>
+                  <span class="stat-label">Han votado</span>
+                  <span class="stat-percent" id="votedPercent">0%</span>
+                </div>
+                <div class="stat-item not-voted">
+                  <span class="stat-number" id="notVotedCount">0</span>
+                  <span class="stat-label">No han votado</span>
+                  <span class="stat-percent" id="notVotedPercent">0%</span>
+                </div>
+              </div>
+              
+              <!-- Barra de progreso unificada -->
+              <div class="unified-progress-bar">
+                <div class="progress-segment voted" id="votedBar">
+                  <span class="progress-text"></span>
+                </div>
+                <div class="progress-segment not-voted" id="notVotedBar">
+                  <span class="progress-text"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Resultados en tiempo real -->
+        <div class="event-data-section">
+          <h3>🏆 Resultados en Tiempo Real</h3>
+          <div id="eventResults" class="results-bars"></div>
+        </div>
+      </section>
+
+      <!-- Eventos -->
+      <section class="card" id="eventsSection">
+        <div class="card-head">
+          <h2>Eventos</h2>
+          <div class="card-actions">
+            <button class="btn ghost" id="addBlankVotesBtn" title="Agregar voto en blanco a un evento específico">
+              🗳️ Agregar Voto en Blanco
+            </button>
+            <button class="btn ghost scroll-top" data-target="body">↑</button>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Nombre</label>
+            <input id="ev_nombre" class="input" placeholder="Nombre">
+          </div>
+          <div class="row">
+            <div>
+              <label>Fecha inicio</label>
+              <input id="ev_inicio" class="input" type="datetime-local">
+            </div>
+            <div>
+              <label>Fecha fin</label>
+              <input id="ev_fin" class="input" type="datetime-local">
+            </div>
+          </div>
+          <div>
+            <label>Estado</label>
+            <select id="ev_estado">
+              <option value="borrador">Borrador</option>
+              <option value="activo">Activo</option>
+              <option value="cerrado">Cerrado</option>
+            </select>
+          </div>
+          <div style="align-self:end">
+            <button class="btn primary" id="ev_create">Crear</button>
+          </div>
+        </div>
+        <table class="table" id="ev_table"></table>
+      </section>
+
+      <!-- Candidatos -->
+      <section class="card" id="candidatesSection">
+        <div class="card-head">
+          <h2>Candidatos</h2>
+          <button class="btn ghost scroll-top" data-target="body">↑</button>
+        </div>
+        <div class="row">
+          <div>
+            <label>Evento</label>
+            <select id="cand_event" class="input"></select>
+          </div>
+          <div>
+            <label>Nombre</label>
+            <input id="cand_nombre" class="input">
+          </div>
+          <div>
+            <label>Foto URL</label>
+            <input id="cand_foto" class="input">
+          </div>
+          <div style="align-self:end">
+            <button class="btn primary" id="cand_create">Crear</button>
+          </div>
+        </div>
+        <table class="table" id="cand_table"></table>
+      </section>
+
+      <!-- Votantes -->
+      <section class="card" id="votersSection">
+        <div class="card-head">
+          <h2>Votantes</h2>
+          <button class="btn ghost scroll-top" data-target="body">↑</button>
+        </div>
+        <div class="row">
+          <div>
+            <label>Documento</label>
+            <input id="v_doc" class="input">
+          </div>
+          <div>
+            <label>Nombre</label>
+            <input id="v_nombre" class="input">
+          </div>
+          <div>
+            <label>Evento</label>
+            <select id="v_event" class="input"></select>
+          </div>
+          <div>
+            <label>Activo</label>
+            <select id="v_activo"><option value="1">Sí</option><option value="0">No</option></select>
+          </div>
+          <div style="align-self:end">
+            <button class="btn primary" id="v_create">Crear</button>
+          </div>
+        </div>
+        <table class="table" id="v_table"></table>
+      </section>
+
+      <!-- Sitios -->
+      <section class="card" id="sitesSection">
+        <div class="card-head">
+          <h2>Sitios</h2>
+          <button class="btn ghost scroll-top" data-target="body">↑</button>
+        </div>
+        <div class="row">
+          <div><label>Nombre</label><input id="s_nombre" class="input"></div>
+          <div><label>Ubicación</label><input id="s_ubic" class="input"></div>
+          <div style="align-self:end"><button class="btn primary" id="s_create">Crear</button></div>
+        </div>
+        <table class="table" id="s_table"></table>
+      </section>
+
+      <!-- Resultados -->
+      <section class="card" id="resultsSection">
+        <div class="card-head">
+          <h2>Resultados en vivo</h2>
+          <button class="btn ghost scroll-top" data-target="body">↑</button>
+        </div>
+        <div class="row">
+          <div>
+            <label>Evento</label>
+            <select id="r_event" class="input"></select>
+          </div>
+        </div>
+        <div class="bars" id="bars"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">© 2025 elecTech SENA</footer>
+
+  <!-- Modal + Toast (IDs y clases intactos) -->
+  <div id="modalContainer" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">Cancelar</button>
+        <button class="btn primary" id="modalSave">Guardar</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <!-- Auth + scroll suave (original) -->
+  <script>
+    (function(){
+      const token = localStorage.getItem('token');
+      const loginNav = document.getElementById('loginNav');
+      const logoutLink = document.getElementById('logoutLink');
+      if(!token){
+        location.href = 'login.html';
+        return;
+      }
+      if(loginNav) loginNav.style.display = 'none';
+      if(logoutLink) logoutLink.style.display = '';
+      logoutLink?.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('token');
+        location.href = 'login.html';
+      });
+      document.querySelectorAll('.scroll-link').forEach(link => {
+        link.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          const target = link.getAttribute('data-target');
+          const el = document.querySelector(target);
+          if(el){ el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+          // Cerrar sidebar al navegar
+          document.body.classList.remove('nav-open');
+          document.getElementById('backdrop').setAttribute('hidden','');
+          document.getElementById('menuToggle').setAttribute('aria-expanded','false');
+        });
+      });
+    })();
+  </script>
+
+  <!-- Toggle Hamburguesa -->
+  <script>
+    (function(){
+      const btn = document.getElementById('menuToggle');
+      const backdrop = document.getElementById('backdrop');
+      const closeNav = () => {
+        document.body.classList.remove('nav-open');
+        backdrop.setAttribute('hidden','');
+        btn.setAttribute('aria-expanded','false');
+      };
+      const openNav = () => {
+        document.body.classList.add('nav-open');
+        backdrop.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded','true');
+      };
+      btn.addEventListener('click', () => {
+        if(document.body.classList.contains('nav-open')) closeNav(); else openNav();
+      });
+      backdrop.addEventListener('click', closeNav);
+      window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeNav(); });
+      // Scroll-top helper
+      document.querySelectorAll('.scroll-top').forEach(b=>{
+        b.addEventListener('click', (e)=>{ e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+      });
+    })();
+  </script>
+
+  <!-- Tus scripts existentes -->
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

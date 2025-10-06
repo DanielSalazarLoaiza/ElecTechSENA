@@ -1,0 +1,36 @@
+/* Similar a los estilos de index-modern.css pero adaptado para el login */
+@import 'index-modern.css';
+
+/* Additional login specific tweaks */
+h1 {
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.card {
+  max-width: 500px;
+  margin: 60px auto;
+}
+
+.input {
+  font-size: 1rem;
+  padding: 14px;
+}
+
+.btn.primary {
+  background-color: var(--brand);
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+select {
+    background:#0e192d; color:var(--muted); font-weight:600;
+}
+
+div button {
+    background:#0e192d; color:var(--muted); font-weight:600;
+}
+
+.input {
+    background:#0e192d; color:var(--muted); font-weight:600;
+}

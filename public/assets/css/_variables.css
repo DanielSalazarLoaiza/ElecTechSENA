@@ -1,0 +1,83 @@
+/* =========================
+   VARIABLES GLOBALES
+   elecTech SENA
+   ========================= */
+
+:root {
+  /* Colores principales */
+  --bg-primary: #0b1220;
+  --bg-secondary: #111a2e;
+  --bg-card: rgba(17, 26, 46, 0.88);
+  --bg-gradient: radial-gradient(1200px 600px at 10% -10%, rgba(106,168,255,.18), transparent 60%),
+                 radial-gradient(900px 500px at 110% 10%, rgba(80,227,164,.15), transparent 60%);
+
+  /* Texto */
+  --text-primary: #ecf1f8;
+  --text-secondary: #95a3b3;
+  --text-muted: #bfe9d7;
+  --text-dim: #95a3b3;
+
+  /* Colores de marca */
+  --brand-primary: #50e3a4;
+  --brand-secondary: #6aa8ff;
+  --accent: #00b074;
+  --accent-2: #13c296;
+
+  /* Estados */
+  --success: #35d07f;
+  --warning: #ffc857;
+  --danger: #ff5c5c;
+  --info: #6aa8ff;
+
+  /* Bordes y líneas */
+  --border-primary: #22314f;
+  --border-secondary: #214e3e;
+  --stroke: #22314f;
+
+  /* Efectos */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --blur: blur(10px);
+  --focus-ring: 0 0 0 3px rgba(106, 168, 255, 0.35);
+
+  /* Espaciado */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Bordes redondeados */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* Tipografía */
+  --font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-xs: clamp(12px, 0.6vw + 10px, 14px);
+  --font-size-sm: clamp(14px, 0.8vw + 12px, 16px);
+  --font-size-base: clamp(16px, 0.95vw + 14px, 18px);
+  --font-size-lg: clamp(18px, 1.2vw + 16px, 24px);
+  --font-size-xl: clamp(22px, 1.4vw + 18px, 32px);
+  --font-size-2xl: clamp(28px, 1.8vw + 24px, 40px);
+
+  /* Línea de altura */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Transiciones */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.24s ease;
+  --transition-slow: 0.35s ease;
+
+  /* Z-index */
+  --z-dropdown: 100;
+  --z-modal: 200;
+  --z-sidebar: 900;
+  --z-backdrop: 800;
+  --z-topbar: 1000;
+}

@@ -1,0 +1,529 @@
+/* Estilos tipo SENA: paleta verdes, UI limpia y accesible */
+:root {
+  --bg: #0b1e17;
+  --card: #11251d;
+  --muted: #3aa37a;
+  --accent: #00b074;
+  --accent-2: #13c296;
+  --text: #e8fff5;
+  --text-dim: #bfe9d7;
+  --danger: #ff5c5c;
+  --warning: #ffc857;
+  --ok: #35d07f;
+  --border: #214e3e;
+
+  /* Tipografía fluida */
+  --fs-base: clamp(14px, 0.95vw + 12px, 18px);
+  --fs-sm: clamp(12px, 0.6vw + 10px, 14px);
+  --fs-lg: clamp(18px, 1.2vw + 14px, 24px);
+  --fs-xl: clamp(22px, 1.4vw + 18px, 32px);
+}
+
+* {
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth
+}
+
+body {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial;
+  color: var(--text);
+  background: linear-gradient(160deg, #08140f 0%, #0f261e 60%, #0b1e17 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra superior */
+.topbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #0d2019;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: var(--fs-lg);
+  color: var(--accent-2);
+  letter-spacing: .5px;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap
+}
+
+.topbar nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+
+.topbar nav a:hover {
+  background: rgba(58, 163, 122, .2)
+}
+
+/* Contenedor principal */
+.container {
+  width: min(1200px, 94%);
+  margin: 28px auto;
+  display: grid;
+  gap: 20px;
+}
+
+/* Tarjetas */
+.card {
+  background: linear-gradient(180deg, rgba(17, 37, 29, .9), rgba(10, 28, 21, .9));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+}
+
+.hero h2 {
+  margin-top: 0;
+  color: var(--accent);
+  font-size: var(--fs-xl)
+}
+
+/* Grillas responsivas */
+.grid {
+  display: grid;
+  gap: 16px
+}
+
+.grid.cols-2 {
+  grid-template-columns: repeat(2, 1fr)
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr)
+}
+
+/* Grilla fluida auto-fit para bloques repetibles */
+.grid.auto {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* Fila de inputs */
+.row {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width:900px) {
+
+  .grid.cols-2,
+  .grid.cols-3 {
+    grid-template-columns: 1fr
+  }
+}
+
+@media (max-width:700px) {
+  .row {
+    grid-template-columns: 1fr
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px
+  }
+}
+
+/* Controles */
+label {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  display: block;
+  margin-bottom: 6px
+}
+
+.input,
+select,
+.btn {
+  background: #0e221b;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  width: 100%;
+  min-height: 44px;
+  /* touch */
+}
+
+.input:focus,
+select:focus,
+.btn:focus,
+.input:focus-visible,
+select:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 70%, white 30%);
+  outline-offset: 2px;
+}
+
+.btn {
+  cursor: pointer;
+  font-weight: 700;
+  text-align: center;
+  transition: transform .06s ease, filter .2s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.04)
+}
+
+.btn:active {
+  transform: translateY(1px)
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  border: 0
+}
+
+.btn.danger {
+  background: linear-gradient(135deg, #f94144, #f3722c);
+  border: 0
+}
+
+.btn.warn {
+  background: linear-gradient(135deg, #f9c74f, #f8961e);
+  border: 0
+}
+
+/* Tabla */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px
+}
+
+.table th,
+.table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border)
+}
+
+.table th {
+  text-align: left;
+  color: var(--text-dim)
+}
+
+.table td .btn {
+  width: auto
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: #123126;
+  color: var(--text)
+}
+
+.badge.live {
+  background: #16382c;
+  border: 1px solid var(--accent)
+}
+
+.footer {
+  margin-top: auto;
+  text-align: center;
+  padding: 18px;
+  color: var(--text-dim)
+}
+
+/* Barras de resultados */
+.bars {
+  display: grid;
+  gap: 10px
+}
+
+.bar {
+  background: #0e1f19;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.bar .fill {
+  height: clamp(26px, 1.6vw + 18px, 34px);
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  width: 0%;
+  transition: width .5s ease;
+}
+
+.bar .label {
+  padding: 6px 10px;
+  color: var(--text-dim);
+  font-size: var(--fs-sm)
+}
+
+.small {
+  font-size: var(--fs-sm);
+  color: var(--text-dim)
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+}
+
+.modal {
+  background: #11251d;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  width: min(520px, 100%);
+  max-width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+  animation: fadeIn .2s ease-out;
+}
+
+.modal h3 {
+  margin: 0 0 12px;
+  color: var(--accent-2)
+}
+
+.modal .modal-body {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px
+}
+
+.modal .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px
+}
+
+.modal-actions .btn {
+  width: auto;
+  padding-inline: 16px
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px)
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #123126;
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 14px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .3);
+  z-index: 110;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+
+.toast.show {
+  opacity: 1
+}
+
+/* Accesibilidad y preferencias del usuario */
+@media (prefers-reduced-motion:reduce) {
+  * {
+    animation: none !important;
+    transition: none !important
+  }
+}
+
+/* Ajustes extra de responsividad */
+@media (max-width:560px) {
+  .topbar nav a {
+    padding: 8px 10px
+  }
+
+  .btn {
+    font-size: var(--fs-base)
+  }
+
+  .table {
+    font-size: 13px
+  }
+}
+
+/* (Opcional) Scrollbar discreto en navegadores que lo soporten */
+@supports (scrollbar-width: thin) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) transparent;
+  }
+}
+
+/* ====== Extra responsive para admin.html (solo agrega) ====== */
+
+/* Navbar: que quepan todos los links y hagan scroll horizontal en móviles */
+.topbar nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .topbar nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+  }
+
+  .topbar nav a {
+    flex: 0 0 auto;
+  }
+}
+
+/* Píldoras/atajos de scroll en navbar */
+.topbar nav a.scroll-link {
+  border: 1px solid var(--border);
+  background: rgba(58, 163, 122, .08);
+}
+
+.topbar nav a.scroll-link:hover {
+  background: rgba(58, 163, 122, .18);
+}
+
+/* Formularios: filas a 1 columna en pantallas medianas/pequeñas */
+@media (max-width: 980px) {
+
+  #eventsSection .row,
+  #candidatesSection .row,
+  #votersSection .row,
+  #sitesSection .row,
+  #resultsSection .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Botones primarios a ancho completo cuando hay 1 columna */
+@media (max-width: 980px) {
+
+  #eventsSection .row>div:last-child .btn,
+  #candidatesSection .row>div:last-child .btn,
+  #votersSection .row>div:last-child .btn,
+  #sitesSection .row>div:last-child .btn {
+    width: 100%;
+  }
+}
+
+/* Tablas responsivas sin romper estilos */
+.table {
+  width: 100%
+}
+
+@media (max-width: 980px) {
+  .table {
+    display: block;
+    /* permite scroll horizontal */
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table tr {
+    /* mejora legibilidad en scroll */
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* Secciones: reduce padding en móviles para mayor densidad */
+@media (max-width: 760px) {
+  .card {
+    padding: 14px
+  }
+
+  .container {
+    width: min(1000px, 94%);
+    margin: 18px auto;
+    gap: 16px
+  }
+
+  h2 {
+    font-size: clamp(18px, 4.2vw, 22px)
+  }
+}
+
+/* Select de evento de resultados: evita romper el layout */
+#r_event {
+  min-width: 220px
+}
+
+/* Barras de resultados: altura y tipografía fluidas */
+.bar .fill {
+  height: clamp(26px, 1.4vw + 18px, 34px);
+  font-size: clamp(13px, 0.6vw + 12px, 16px);
+}
+
+.bar .label {
+  font-size: clamp(12px, 0.5vw + 11px, 14px)
+}
+
+/* Modal: mejor ajuste en pantallas muy pequeñas */
+@media (max-width: 560px) {
+  .modal {
+    padding: 16px;
+    width: min(520px, 100%)
+  }
+
+  .modal .modal-actions {
+    flex-direction: column;
+    gap: 8px
+  }
+
+  .modal .modal-actions .btn {
+    width: 100%
+  }
+}
+
+/* Accesibilidad: foco visible consistente en todos los links del navbar */
+.topbar nav a:focus,
+.topbar nav a:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 70%, white 30%);
+  outline-offset: 2px;
+  border-radius: 12px;
+}

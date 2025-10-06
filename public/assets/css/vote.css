@@ -1,0 +1,112 @@
+/* =========================
+   PÁGINA DE VOTACIÓN
+   elecTech SENA
+   ========================= */
+
+@import '_components.css';
+
+.vote-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.vote-header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.vote-header h1 {
+  color: var(--brand-primary);
+  margin-bottom: var(--space-md);
+}
+
+.vote-steps {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-2xl);
+}
+
+.vote-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.vote-step.active {
+  background: rgba(80, 227, 164, 0.1);
+  color: var(--brand-primary);
+}
+
+.vote-step.completed {
+  background: rgba(53, 208, 127, 0.1);
+  color: var(--success);
+}
+
+.candidates-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-xl) 0;
+}
+
+.candidate-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.candidate-card:hover {
+  border-color: var(--brand-primary);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.candidate-card.selected {
+  border-color: var(--brand-primary);
+  background: rgba(80, 227, 164, 0.1);
+}
+
+.candidate-photo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  margin: 0 auto var(--space-md);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+}
+
+.candidate-name {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.vote-confirmation {
+  background: rgba(53, 208, 127, 0.1);
+  border: 1px solid var(--success);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+  margin: var(--space-xl) 0;
+}
+
+.vote-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-top: var(--space-xl);
+}

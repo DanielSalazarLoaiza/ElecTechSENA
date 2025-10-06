@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | ElecTech SENA</title>
+  <link rel="stylesheet" href="assets/css/login-modern.css">
+</head>
+<body>
+  <!-- Sidebar + Backdrop -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🗳️</div>
+      <div class="brand-text">
+        <strong>ElecTech</strong> SENA<br><span>Ingreso</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="vote.html">Votar</a>
+      <a href="results.html">Resultados</a>
+    </nav>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <header class="topbar">
+    <h1>Ingreso personal interno</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="vote.html">Votar</a>
+      <a href="results.html">Resultados</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Autenticación</h2>
+      <div class="grid cols-3">
+        <div>
+          <label>Email</label>
+          <input id="email" class="input" value="admin@electech.com" autocomplete="username">
+        </div>
+        <div>
+          <label>Password</label>
+          <input id="password" class="input" type="password" value="admin123" autocomplete="current-password">
+        </div>
+        <div style="align-self:end">
+          <button class="btn primary" id="loginBtn">Ingresar</button>
+        </div>
+      </div>
+      <p class="small" id="msg">&nbsp;</p>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 elecTech SENA</footer>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

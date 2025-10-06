@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resultados | ElecTech SENA</title>
+  <link rel="stylesheet" href="assets/css/results-modern.css">
+</head>
+<body>
+  <!-- Sidebar + Backdrop -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🗳️</div>
+      <div class="brand-text">
+        <strong>ElecTech</strong> SENA<br><span>Resultados en vivo</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="admin.html">Administración</a>
+      <a href="vote.html">Votar</a>
+      <a href="login.html">Login</a>
+      <a href="#" id="logoutNav" style="display:none">Cerrar sesión</a>
+    </nav>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <header class="topbar">
+    <h1>Resultados</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="admin.html">Administración</a>
+      <a href="vote.html">Votar</a>
+      <a href="login.html" id="loginNav">Login</a>
+      <a href="#" id="logoutNav" style="display:none">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Resultados en vivo</h2>
+      <div class="row">
+        <div>
+          <label>Evento</label>
+          <select id="event" class="input"></select>
+        </div>
+      </div>
+      <div class="bars" id="bars" style="margin-top:14px"></div>
+    </section>
+  </main>
+
+  <footer class="footer">© 2025 elecTech SENA</footer>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/results.js"></script>
+  <script>
+    (function(){
+      const token = localStorage.getItem('token');
+      const adminNav = document.getElementById('adminNav');
+      const loginNav = document.getElementById('loginNav');
+      const logoutNav = document.getElementById('logoutNav');
+      if(token){
+        adminNav.style.display = '';
+        loginNav.style.display = 'none';
+        logoutNav.style.display = '';
+        logoutNav.addEventListener('click', function(e){
+          e.preventDefault();
+          localStorage.removeItem('token');
+          location.href = 'login.html';
+        });
+      } else {
+        adminNav.style.display = 'none';
+        loginNav.style.display = '';
+        logoutNav.style.display = 'none';
+      }
+    })();
+  </script>
+</body>
+</html>

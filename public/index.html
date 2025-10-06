@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ElecTech SENA</title>
+  <link rel="stylesheet" href="assets/css/index-modern.css">
+</head>
+
+<body>
+  <!-- Sidebar + Backdrop -->
+  <aside id="sidebar" class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">🗳️</div>
+      <div class="brand-text">
+        <strong>ElecTech</strong> SENA<br><span>Sistema de Votación</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html">Inicio</a>
+      <a href="vote.html">Votar</a>
+      <!-- <a href="results.html">Resultados</a> -->
+      <a href="login.html" id="loginNav">Login</a>
+      <a href="#" id="logoutNav" style="display:none">Cerrar sesión</a>
+    </nav>
+  </aside>
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button id="menuToggle" class="hamburger" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <h1>elecTech SENA</h1>
+    <!-- <nav class="top-actions">
+      <a href="vote.html">Votar</a>
+      <a href="results.html">Resultados</a>
+      <a href="login.html" id="loginNav">Login</a>
+      <a href="#" id="logoutNav" style="display:none">Cerrar sesión</a>
+    </nav> -->
+  </header>
+
+  <main class="container">
+    <section class="card hero">
+      <h2>Sistema de Votación Electrónica en Tiempo Real</h2>
+      <p>Plataforma con autenticación segura mediante JWT, auditorías completas, regla de 1 persona = 1 voto por evento,
+      y resultados visibles en tiempo real a través de WebSocket.</p>
+      <ul>
+        <li>Diseño accesible y responsivo tipo institucional</li>
+        <li>Registro automático de dirección IP y ubicación geográfica</li>
+        <li>Control de duplicidad de votos desde la base de datos</li>
+      </ul>
+
+      <!-- Botón grande para votar -->
+      <div class="vote-action">
+        <a href="vote.html" class="vote-btn">
+          <div class="vote-btn-icon">🗳️</div>
+          <div class="vote-btn-content">
+            <h3>¡Ejercer mi Voto!</h3>
+            <p>Participa en las elecciones activas</p>
+          </div>
+          <div class="vote-btn-arrow">→</div>
+        </a>
+        <p class="vote-disclaimer">Tu voto es secreto y seguro. Solo puedes votar una vez por evento.</p>
+      </div>
+    </section>
+
+    <!-- Sección de información adicional -->
+    <section class="card info-grid">
+      <div class="info-item">
+        <div class="info-icon">🔒</div>
+        <h3>Seguridad Garantizada</h3>
+        <p>Autenticación JWT y registro de auditoría completo</p>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">⚡</div>
+        <h3>Resultados en Tiempo Real</h3>
+        <p>Visualiza los resultados actualizados instantáneamente</p>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <h3>Acceso Multiplataforma</h3>
+        <p>Vota desde cualquier dispositivo con conexión a internet</p>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">© 2025 elecTech SENA</footer>
+
+  <script>
+    (function () {
+      const token = localStorage.getItem('token');
+      const adminLink = document.getElementById('adminNav');
+      const loginLink = document.getElementById('loginNav');
+      const logoutLink = document.getElementById('logoutNav');
+      if (token) {
+        if (adminLink) adminLink.style.display = '';
+        if (loginLink) loginLink.style.display = 'none';
+        if (logoutLink) logoutLink.style.display = '';
+        logoutLink?.addEventListener('click', function (e) {
+          e.preventDefault();
+          localStorage.removeItem('token');
+          location.href = 'login.html';
+        });
+      } else {
+        if (adminLink) adminLink.style.display = 'none';
+        if (loginLink) loginLink.style.display = '';
+        if (logoutLink) logoutLink.style.display = 'none';
+      }
+    })();
+  </script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+
+</html>
